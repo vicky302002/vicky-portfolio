@@ -1,0 +1,42 @@
+# GitHub Actions workflow to publish the repository root to gh-pages branch
+# Save this file to: .github/workflows/deploy.yml
+# Trigger: pushes to main branch
+
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node (optional)
+        if: false
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: .
+          # If you want to keep the history on gh-pages branch, set "keep_files: true"
+          # keep_files: true
+
+# Notes:
+# 1) This workflow publishes the repository root (.) to the gh-pages branch.
+# 2) If your site needs a build step (React/Tailwind), change `publish_dir` to the build output
+#    (for example: `build` or `dist`) and add the appropriate build steps before the deploy step.
+# 3) Ensure your repo default branch is `main`. If it's `master` or something else, update `branches: [ main ]`.
+# 4) After first run, enable GitHub Pages in Repo Settings -> Pages and choose "gh-pages" branch.
